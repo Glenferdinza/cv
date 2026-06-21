@@ -1,6 +1,6 @@
 // Theme Management System
 const initTheme = () => {
-  const savedTheme = localStorage.getItem('theme') || 'light';
+  const savedTheme = localStorage.getItem('cv-theme') || 'light';
   setTheme(savedTheme);
 };
 
@@ -25,7 +25,7 @@ const toggleTheme = () => {
   const currentTheme = document.documentElement.getAttribute('data-theme') || 'light';
   const newTheme = currentTheme === 'light' ? 'dark' : 'light';
   setTheme(newTheme);
-  localStorage.setItem('theme', newTheme);
+  localStorage.setItem('cv-theme', newTheme);
 };
 
 // Event Listeners Initialization
@@ -42,7 +42,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Cross-tab theme synchronization
   // If the user changes the theme on the main portfolio website, this tab updates automatically
   window.addEventListener('storage', (e) => {
-    if (e.key === 'theme') {
+    if (e.key === 'cv-theme') {
       const newTheme = e.newValue || 'light';
       setTheme(newTheme);
     }
