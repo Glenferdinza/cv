@@ -1,0 +1,350 @@
+/* --- Custom Variable Declarations --- */
+:root {
+  --background: #ffffff;
+  --background-alt: #ffffff;
+  --text: #000000;
+  --text-muted: rgba(0, 0, 0, 0.7);
+  --border: #000000;
+  --accent: #ff5c00; /* Safety Orange */
+  --accent-light: #ff5c00;
+  --card-bg: #ffffff;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  --border-radius: 0px; /* Sharp corners for systems design */
+  --dot-color: rgba(0, 0, 0, 0.05); /* Subtle grid dots for blueprint design */
+  --navbar-height: 80px;
+}
+
+[data-theme="dark"] {
+  --background: #000000;
+  --background-alt: #000000;
+  --text: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.7);
+  --border: #ffffff;
+  --accent: #ffcc00; /* Warning Yellow */
+  --accent-light: #ffcc00;
+  --card-bg: #000000;
+  --dot-color: rgba(255, 255, 255, 0.06);
+}
+
+/* --- Resets & Base Styles --- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  background-image: radial-gradient(var(--dot-color) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--navbar-height);
+  border-bottom: 1px solid var(--border);
+  background-color: var(--background);
+  z-index: 1000;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.navbar-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.nav-logo {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.nav-logo .logo-sub {
+  color: var(--accent);
+  transition: color 0.4s ease;
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* --- Blueprint Buttons --- */
+.nav-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-transform: uppercase;
+}
+
+.nav-btn:hover {
+  background-color: var(--text);
+  color: var(--background);
+}
+
+.nav-btn.btn-accent {
+  background-color: var(--accent);
+  color: var(--background);
+  border-color: var(--accent);
+}
+
+.nav-btn.btn-accent:hover {
+  background-color: var(--text);
+  color: var(--background);
+  border-color: var(--border);
+}
+
+/* Theme Toggle Button */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text);
+  width: 38px;
+  height: 38px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.theme-toggle:hover {
+  background-color: var(--text);
+  color: var(--background);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* --- Main Viewer Layout --- */
+.viewer-container {
+  margin-top: var(--navbar-height);
+  flex-grow: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  height: calc(100vh - var(--navbar-height));
+  position: relative;
+}
+
+/* PDF Embedded Section (Desktop) */
+.pdf-wrapper {
+  width: 100%;
+  max-width: 1000px;
+  height: 100%;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  box-shadow: 10px 10px 0px var(--border);
+  overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.pdf-object {
+  display: block;
+  border: none;
+}
+
+/* --- Mobile Styling & Card Fallback --- */
+.desktop-only {
+  display: block;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.mobile-card-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 450px;
+  padding: 1rem;
+}
+
+.blueprint-card {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+  box-shadow: 8px 8px 0px var(--border);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  font-weight: 700;
+  display: block;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.1em;
+}
+
+.candidate-name {
+  font-size: 2.2rem;
+  line-height: 1.1;
+  margin-bottom: 0.2rem;
+}
+
+.candidate-title {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 1rem;
+}
+
+.card-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2rem;
+}
+
+.card-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  text-transform: uppercase;
+}
+
+.download-btn-big {
+  background-color: var(--accent);
+  color: var(--background);
+  border-color: var(--accent);
+}
+
+.download-btn-big:hover {
+  background-color: var(--text);
+  color: var(--background);
+  border-color: var(--border);
+}
+
+.portfolio-btn-big {
+  background-color: transparent;
+  color: var(--text);
+}
+
+.portfolio-btn-big:hover {
+  background-color: var(--text);
+  color: var(--background);
+}
+
+.card-footer {
+  margin-top: 2rem;
+  border-top: 1px dashed var(--border);
+  padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.pulse-indicator {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+  display: inline-block;
+  animation: pulse 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.8); opacity: 0.5; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar-container {
+    padding: 0 1rem;
+  }
+  
+  .logo-sub {
+    display: none;
+  }
+  
+  .desktop-only {
+    display: none !important;
+  }
+  
+  .mobile-only {
+    display: block !important;
+  }
+  
+  .nav-btn.btn-portfolio {
+    display: none; /* Hide top duplicate link on mobile, card has it */
+  }
+  
+  .viewer-container {
+    padding: 1rem;
+    height: auto;
+    min-height: calc(100vh - var(--navbar-height));
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+}
