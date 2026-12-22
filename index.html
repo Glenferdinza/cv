@@ -11,7 +11,7 @@
   <meta property="og:description" content="Backend and full-stack engineer. Experience, projects and skills.">
   <meta property="og:type" content="profile">
 
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=11">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=12">
 
   <script>
     if ('serviceWorker' in navigator) {
@@ -22,18 +22,25 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Serif:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=19">
 </head>
 <body>
   <header class="bar">
-    <a class="bar-name" href="../">&larr; Glenferdinza</a>
-    <nav class="bar-links" aria-label="CV actions">
-      <a class="pill" href="https://glen-dev.vercel.app" target="_blank" rel="noopener">Portfolio</a>
-      <button class="pill pill-solid" type="button" id="save-pdf">Save as PDF</button>
+    <a class="bar-name" href="../">Glenferdinza</a>
+    <nav class="bar-links" aria-label="Main">
+      <a href="https://glen-dev.vercel.app" target="_blank" rel="noopener">Portfolio</a>
+      <a href="../explore/">Explore</a>
+      <a href="./" aria-current="page">CV</a>
+      <a href="../#contact">Contact</a>
     </nav>
   </header>
 
   <main class="cv">
+    <div class="cv-tools">
+      <a class="cv-back label" href="../">&larr; Home</a>
+      <button class="save" type="button" id="save-pdf">Save as PDF</button>
+    </div>
+    <div class="sheet">
     <header class="cv-head">
       <p class="label">Curriculum vitae <span class="sep">/</span> updated Dec 2026</p>
       <h1 class="cv-name">Glenferdinza Aghis Asyadda Rayndika Efian</h1>
@@ -260,6 +267,7 @@
         </dl>
       </div>
     </section>
+    </div>
   </main>
 
   <footer class="foot label">
